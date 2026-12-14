@@ -39,4 +39,19 @@ ignore = [
     "RUSTSEC-2026-0368",
     # extract() applies permissions through symlinks; Humidor restores plain files only.
     "RUSTSEC-2026-0369",
+
+    # zip 0.6.6 - further advisories fixed only in zip 9 (added 2026-12-14, same review date as above).
+    # 0429 and 0545 are fixed in >= 9.0.0. 0548 is fixed in >= 9.0.5, and only as an opt-in check
+    # (enforce_header_consistency(true)): after upgrading, keep the stream readers banned in
+    # clippy.toml unless they are adopted with that check turned on.
+    # extract() aborts on a symlink entry with a huge declared size; Humidor never calls extract()
+    # (forbidden in clippy.toml).
+    "RUSTSEC-2026-0429",
+    # AES entries returned without checking their authentication code; only with the `aes-crypto`
+    # feature, which Humidor does not enable (zip is built with default-features = false, deflate only).
+    "RUSTSEC-2026-0545",
+    # ZipStreamReader / read_zipfile_from_stream use local-header names unchecked against the central
+    # directory; Humidor reads backups only through ZipArchive (by_index), and clippy.toml forbids the
+    # stream readers.
+    "RUSTSEC-2026-0548",
 ]
