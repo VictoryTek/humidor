@@ -25,7 +25,7 @@ Method: identified (1) features explicitly deferred in the project's own docs, (
 | 12 | Low-stock indicators & restock nudges | Natural complement | **Low** |
 | 13 | PWA push notifications / background sync | Idle infrastructure | **Low** |
 
-Also noted: the orphaned `src/services/cigar_scraper.py` (dead code, see §4).
+Also noted: the orphaned `src/services/cigar_scraper.py` (dead code, see §4; since deleted).
 
 ---
 
@@ -73,9 +73,9 @@ Also noted: the orphaned `src/services/cigar_scraper.py` (dead code, see §4).
 **What already exists:**
 - A working scrape endpoint (`POST /api/v1/cigars/scrape`, `src/routes/cigars.rs:30`) with per-site scrapers for Cigar Aficionado, Famous Smoke, Cigars International, JR Cigars plus a generic fallback (`src/services/mod.rs`).
 - The `Cigar` model has `price`, `image_url`, and `retail_link` columns (V10 added `retail_link` specifically for this flow) — but `ScrapedCigarData` returns only brand/name/size/length/ring_gauge/strength/origin/wrapper. **Price and image are scraped from retail pages the user is already pasting in, yet never extracted.** The `size` field is populated by `new()` but never actually set by any scraper either.
-- **Dead code:** `src/services/cigar_scraper.py` (305 lines) is a Python duplicate of the Rust scraper, referenced nowhere in `src/`, the `Dockerfile`, or CI. It should be deleted or moved to a `tools/` directory — right now it misleadingly sits in `src/services/`.
+- **Dead code:** `src/services/cigar_scraper.py` (305 lines) is a Python duplicate of the Rust scraper, referenced nowhere in `src/`, the `Dockerfile`, or CI. It should be deleted or moved to a `tools/` directory — right now it misleadingly sits in `src/services/`. *(Since deleted, MASTER_PLAN #20.)*
 
-**Concrete feature:** Add `price: Option<String>` and `image_url: Option<String>` to `ScrapedCigarData`; extract price via a `$\d+(\.\d{2})?` regex scoped to the product-info selectors each site scraper already queries, and image via `meta[property="og:image"]` (present on all four supported retailers) with `img[itemprop=image]` fallback. Frontend autofill already maps scraped fields into the add-cigar form — extend the mapping. Remove the orphaned Python file in the same change.
+**Concrete feature:** Add `price: Option<String>` and `image_url: Option<String>` to `ScrapedCigarData`; extract price via a `$\d+(\.\d{2})?` regex scoped to the product-info selectors each site scraper already queries, and image via `meta[property="og:image"]` (present on all four supported retailers) with `img[itemprop=image]` fallback. Frontend autofill already maps scraped fields into the add-cigar form — extend the mapping.
 
 **Effort:** ~1–2 days. **Value:** medium-high — completes the feature's obvious intent (fields exist, pages contain the data) and removes the most tedious manual entry steps.
 

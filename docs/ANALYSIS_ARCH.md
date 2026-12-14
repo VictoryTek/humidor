@@ -125,6 +125,8 @@ To find the route for a given handler you must know per-domain history. Pick one
 
 All three are in git. `main.rs.backup` is a stale pre-refactor copy of `main.rs` sitting inside `src/` — it isn't compiled (not declared as a module) but is the first thing a search for any symbol in `main.rs` will double-hit. `cigar_scraper.py` duplicates `services/mod.rs`'s scraper logic in another language with no invocation path from the app (no `Command::new("python")` anywhere). `build-errors.txt` is a machine-local error dump from a Windows machine. All should be deleted; version control is the backup.
 
+*Resolved: all three files have been deleted (MASTER_PLAN #20).*
+
 ### 2.5 `rustfmt.toml` pins edition 2021 while the crate is edition 2024
 **Priority: LOW**
 **Files:** `rustfmt.toml:4`, `Cargo.toml:4`
@@ -218,7 +220,7 @@ The repo commits prose instructing automated tools to ignore "Rust 2.0" upgrade 
 
 ### 4.6 Root-level clutter tracked in git
 **Priority: LOW**
-**Files:** `build-errors.txt` (see 2.4), `docs/` (33 files including one-off session artifacts like `SECURITY_AUDIT_2025-01-11.md`, `MOBILE_UI_OVERHAUL.md`, `DEPENDENCY_UPDATES_PLAN.md` alongside durable docs like `API.md`)
+**Files:** `build-errors.txt` (see 2.4; since deleted), `docs/` (33 files including one-off session artifacts like `SECURITY_AUDIT_2025-01-11.md`, `MOBILE_UI_OVERHAUL.md`, `DEPENDENCY_UPDATES_PLAN.md` alongside durable docs like `API.md`)
 
 `docs/` mixes permanent reference documentation with dated, task-scoped writeups. Without an `archive/` split or naming convention, it's not discoverable which documents describe the current system (e.g. is `PUBLIC_SHARING_IMPLEMENTATION_OPTIONS.md` a decision record or a live proposal?).
 

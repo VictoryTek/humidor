@@ -116,9 +116,10 @@ numbers drift; line ranges on completed entries are historical.
   Files: `src/services/mod.rs`
 - [ ] 19. Route-module boundaries don't consistently match handler-module boundaries (four
   different mapping conventions coexist). **[ARCH 2.3]**
-- [ ] 20. Committed development debris, all still tracked: `src/main.rs.backup` (stale pre-#9 copy
-  of `main.rs`), `build-errors.txt` (repo root), `src/services/cigar_scraper.py` (orphaned Python
-  duplicate of the Rust scraper). **[ARCH 2.4]**
+- [x] 20. Committed development debris: `src/main.rs.backup` (stale pre-#9 copy of `main.rs`),
+  `build-errors.txt` (repo root), `src/services/cigar_scraper.py` (orphaned Python duplicate of
+  the Rust scraper). **[ARCH 2.4]**
+  Fixed: all three deleted.
 - [ ] 21. Test harness manually re-creates the `wish_list` table under a stale "V8 migration not
   embedded yet" comment. V8 *is* embedded (`embed_migrations!` in `main.rs`) and the harness runs
   the runner first, so the block is redundant, and it has already drifted (`TIMESTAMP` vs V8's
@@ -158,8 +159,8 @@ numbers drift; line ranges on completed entries are historical.
   ad-hoc handler code for others (user/auth/share request types — the security-sensitive ones).
   **[ARCH 3.3]**
 - [ ] 31. Scraper never captures price or image despite `Cigar` having `price`/`image_url`
-  columns and the scraped pages containing both; delete the orphaned `cigar_scraper.py` in the
-  same change (see #20). **[FEAT #4]**
+  columns and the scraped pages containing both. (The orphaned `cigar_scraper.py` is already
+  deleted, see #20.) **[FEAT #4]**
 - [ ] 32. Collection analytics dashboard — server-side aggregation endpoint (`GET
   /api/v1/stats`) grouped by brand/origin/strength/value-over-time/humidor fill %. **[FEAT #5]**
 - [ ] 33. Wish list → "Mark as purchased" flow, closing the want→own loop. **[FEAT #6]**
